@@ -28,13 +28,13 @@ You can detect smart contract wallets by verifying on-chain if the exposed accou
 <Tab title="ethers.js">
 
 ```javascript
-import { providers, utils } from "ethers";
+import { JsonRpcProvider, stripZerosLeft } from "ethers";
 
-const provider = new providers.JsonRpcProvider(rpcUrl);
+const provider = new JsonRpcProvider(rpcUrl);
 
 const bytecode = await provider.getCode(address);
 
-const isSmartContract = bytecode && utils.hexStripZeros(bytecode) !== "0x";
+const isSmartContract = bytecode && stripZerosLeft(bytecode) !== "0x";
 ```
 
 </Tab>
@@ -81,9 +81,9 @@ This method has a single parameter `_hash` which should be [EIP-191](https://eip
 <Tab title="ethers.js">
 
 ```javascript
-import { utils } from "ethers";
+import { hashMessage } from "ethers";
 
-const hash = utils.hashMessage(message);
+const hash = hashMessage(message);
 ```
 
 </Tab>
